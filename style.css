@@ -1,0 +1,2412 @@
+/* ================================================================
+   LUMIÈRE JEWELS — style.css
+   World-Class Luxury Jewellery Website
+   ================================================================
+   TABLE OF CONTENTS:
+   01. CSS Variables & Root
+   02. Base Reset & Typography
+   03. Utility Classes
+   04. Loading Screen
+   05. Custom Cursor
+   06. Scroll Progress
+   07. Header & Navigation
+   08. Search Bar
+   09. Mobile Menu
+   10. Cart Drawer
+   11. Hero Section
+   12. Floating Particles
+   13. Section Globals
+   14. Collection Cards
+   15. Product Cards
+   16. Craftsmanship Section
+   17. Why Choose Us
+   18. Bridal Section
+   19. Diamond Section
+   20. Video Section
+   21. Instagram Gallery
+   22. Testimonials
+   23. Appointment Form
+   24. Store / Map Section
+   25. FAQ Section
+   26. Newsletter Section
+   27. Footer
+   28. Quick View Modal
+   29. Toast Notification
+   30. AI Assistant
+   31. Floating Buttons
+   32. Buttons
+   33. Animations & Keyframes
+   ================================================================ */
+
+
+/* ================================================================
+   01. CSS VARIABLES & ROOT
+   ================================================================ */
+:root {
+  /* Colors */
+  --gold:           #D4AF37;
+  --gold-light:     #F0D060;
+  --gold-dark:      #A8861A;
+  --gold-pale:      #F5E6A3;
+  --gold-glow:      rgba(212, 175, 55, 0.25);
+  --gold-glow-sm:   rgba(212, 175, 55, 0.12);
+
+  --black:          #0B0B0B;
+  --dark:           #111111;
+  --card:           #161616;
+  --border:         #2A2A2A;
+  --border-gold:    rgba(212, 175, 55, 0.15);
+
+  --white:          #FFFFFF;
+  --white-60:       rgba(255,255,255,0.60);
+  --white-40:       rgba(255,255,255,0.40);
+  --white-20:       rgba(255,255,255,0.20);
+  --white-10:       rgba(255,255,255,0.10);
+  --white-05:       rgba(255,255,255,0.05);
+
+  /* Typography */
+  --font-playfair:  'Playfair Display', serif;
+  --font-poppins:   'Poppins', sans-serif;
+
+  /* Spacing */
+  --section-py:     7rem;
+  --container-px:   3rem;
+
+  /* Radius */
+  --radius-sm:      0.75rem;
+  --radius-md:      1rem;
+  --radius-lg:      1.5rem;
+  --radius-xl:      2rem;
+  --radius-2xl:     3rem;
+
+  /* Shadows */
+  --shadow-gold:    0 8px 40px rgba(212,175,55,0.20);
+  --shadow-gold-sm: 0 4px 20px rgba(212,175,55,0.12);
+  --shadow-card:    0 20px 60px rgba(0,0,0,0.50);
+  --shadow-lg:      0 30px 80px rgba(0,0,0,0.70);
+
+  /* Transitions */
+  --transition:     all 0.3s ease;
+  --transition-md:  all 0.5s ease;
+  --transition-lg:  all 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  /* Z-index layers */
+  --z-loading:      9999;
+  --z-cursor:       9998;
+  --z-header:       999;
+  --z-modal:        990;
+  --z-float:        980;
+  --z-overlay:      970;
+}
+
+
+/* ================================================================
+   02. BASE RESET & TYPOGRAPHY
+   ================================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-poppins);
+  background-color: var(--black);
+  color: var(--white);
+  overflow-x: hidden;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  cursor: none;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: var(--black);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--gold-dark), var(--gold), var(--gold-dark));
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold);
+}
+
+/* Selection */
+::selection {
+  background: rgba(212, 175, 55, 0.25);
+  color: var(--gold-light);
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-playfair);
+  line-height: 1.2;
+}
+
+/* Links */
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition);
+}
+
+/* Images */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Buttons */
+button {
+  cursor: none;
+  border: none;
+  background: none;
+  font-family: var(--font-poppins);
+}
+
+/* Focus styles */
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+
+/* ================================================================
+   03. UTILITY CLASSES
+   ================================================================ */
+
+/* Gold text gradient */
+.gold-text {
+  background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 40%, var(--gold-light) 70%, var(--gold) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  background-size: 200% auto;
+}
+
+/* Shimmer text animation */
+.gold-shimmer-text {
+  background: linear-gradient(90deg,
+    var(--gold-dark) 0%,
+    var(--gold) 25%,
+    var(--gold-light) 50%,
+    var(--gold) 75%,
+    var(--gold-dark) 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s linear infinite;
+}
+
+/* Glass card */
+.glass-card {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(212, 175, 55, 0.12);
+  box-shadow: var(--shadow-card);
+}
+
+/* Shadow gold glow */
+.shadow-gold-glow {
+  box-shadow: 0 10px 40px rgba(212, 175, 55, 0.20),
+              0 0 80px rgba(212, 175, 55, 0.05);
+}
+
+/* Golden vignette overlay */
+.golden-vignette {
+  background: radial-gradient(
+    ellipse at 70% 50%,
+    rgba(212, 175, 55, 0.06) 0%,
+    transparent 60%
+  );
+}
+
+/* Flex utilities */
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* ================================================================
+   04. LOADING SCREEN
+   ================================================================ */
+#loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-loading);
+  background: var(--black);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+#loading-screen.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+#loading-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-light));
+  border-radius: 999px;
+  transition: width 0.1s linear;
+}
+
+.loading-logo-text {
+  font-family: var(--font-playfair);
+  font-size: 2rem;
+  letter-spacing: 0.4em;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold), var(--gold-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+
+/* ================================================================
+   05. CUSTOM CURSOR
+   ================================================================ */
+.custom-cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: var(--z-cursor);
+  transform: translate(-50%, -50%);
+  transition: width 0.2s, height 0.2s, background 0.2s;
+  will-change: transform;
+}
+
+.custom-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid rgba(212, 175, 55, 0.6);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: var(--z-cursor);
+  transform: translate(-50%, -50%);
+  transition: width 0.3s ease, height 0.3s ease, border-color 0.3s ease;
+  will-change: transform;
+}
+
+/* Cursor hover state */
+body.cursor-hover .custom-cursor-dot {
+  width: 10px;
+  height: 10px;
+  background: var(--gold-light);
+}
+
+body.cursor-hover .custom-cursor-ring {
+  width: 52px;
+  height: 52px;
+  border-color: var(--gold);
+  background: rgba(212, 175, 55, 0.05);
+}
+
+/* Cursor click state */
+body.cursor-click .custom-cursor-dot {
+  transform: translate(-50%, -50%) scale(0.6);
+}
+
+body.cursor-click .custom-cursor-ring {
+  transform: translate(-50%, -50%) scale(0.85);
+  border-color: var(--gold-light);
+}
+
+
+/* ================================================================
+   06. SCROLL PROGRESS
+   ================================================================ */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  z-index: 9998;
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold), var(--gold-light));
+  transition: width 0.1s linear;
+  transform-origin: left;
+}
+
+
+/* ================================================================
+   07. HEADER & NAVIGATION
+   ================================================================ */
+#main-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: var(--z-header);
+  transition: var(--transition-md);
+}
+
+#main-header.scrolled .glass-nav {
+  background: rgba(11, 11, 11, 0.95);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.12);
+  box-shadow: 0 4px 30px rgba(0,0,0,0.5);
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.glass-nav {
+  background: rgba(11, 11, 11, 0.20);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid transparent;
+  transition: var(--transition-md);
+}
+
+/* Nav Links */
+.nav-link {
+  font-family: var(--font-poppins);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: rgba(255,255,255,0.75);
+  letter-spacing: 0.02em;
+  padding: 0.35rem 0;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold));
+  transition: width 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.nav-link:hover {
+  color: var(--gold);
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* Mega Menu Link */
+.mega-link {
+  display: block;
+  font-family: var(--font-poppins);
+  font-size: 0.8125rem;
+  color: rgba(255,255,255,0.60);
+  padding: 0.35rem 0;
+  transition: color 0.25s ease, padding-left 0.25s ease;
+}
+
+.mega-link:hover {
+  color: var(--gold);
+  padding-left: 6px;
+}
+
+/* Header icon buttons */
+.header-icon-btn {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.75);
+  transition: var(--transition);
+  position: relative;
+  cursor: none;
+}
+
+.header-icon-btn:hover {
+  background: rgba(212, 175, 55, 0.12);
+  border-color: rgba(212, 175, 55, 0.30);
+  color: var(--gold);
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.15);
+}
+
+/* Count badge */
+.count-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  color: var(--black);
+  font-family: var(--font-poppins);
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  border: 1.5px solid var(--black);
+}
+
+/* Mega Menu Dropdown */
+.mega-menu {
+  box-shadow: 0 20px 60px rgba(0,0,0,0.7), 0 0 0 1px rgba(212,175,55,0.08);
+}
+
+/* ================================================================
+   08. SEARCH BAR
+   ================================================================ */
+.search-bar-wrap {
+  background: rgba(11, 11, 11, 0.98);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border-top: 1px solid rgba(212, 175, 55, 0.10);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.10);
+  animation: slideDown 0.3s ease;
+}
+
+.search-input {
+  width: 100%;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(212, 175, 55, 0.20);
+  border-radius: var(--radius-lg);
+  padding: 0.875rem 1.25rem;
+  font-family: var(--font-poppins);
+  font-size: 0.9rem;
+  color: var(--white);
+  transition: var(--transition);
+  outline: none;
+}
+
+.search-input::placeholder {
+  color: rgba(255,255,255,0.30);
+}
+
+.search-input:focus {
+  border-color: var(--gold);
+  background: rgba(212, 175, 55, 0.04);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.08);
+}
+
+/* Textarea variant */
+textarea.search-input {
+  padding: 0.875rem 1.25rem;
+  line-height: 1.6;
+}
+
+
+/* ================================================================
+   09. MOBILE MENU
+   ================================================================ */
+.mobile-nav-link {
+  display: block;
+  font-family: var(--font-poppins);
+  font-size: 0.9375rem;
+  color: rgba(255,255,255,0.75);
+  font-weight: 500;
+  padding: 0.875rem 1rem;
+  border-radius: var(--radius-md);
+  transition: var(--transition);
+  border: 1px solid transparent;
+}
+
+.mobile-nav-link:hover {
+  color: var(--gold);
+  background: rgba(212, 175, 55, 0.06);
+  border-color: rgba(212, 175, 55, 0.12);
+  padding-left: 1.25rem;
+}
+
+.mobile-sub-link {
+  display: block;
+  font-family: var(--font-poppins);
+  font-size: 0.8125rem;
+  color: rgba(255,255,255,0.50);
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  transition: var(--transition);
+}
+
+.mobile-sub-link:hover {
+  color: var(--gold);
+  background: rgba(212, 175, 55, 0.06);
+}
+
+.social-icon-sm {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.60);
+  font-size: 0.875rem;
+  transition: var(--transition);
+}
+
+.social-icon-sm:hover {
+  background: rgba(212, 175, 55, 0.12);
+  border-color: rgba(212, 175, 55, 0.30);
+  color: var(--gold);
+}
+
+
+/* ================================================================
+   10. CART DRAWER
+   ================================================================ */
+.cart-item {
+  display: flex;
+  gap: 0.875rem;
+  padding: 1rem;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(212,175,55,0.08);
+  border-radius: var(--radius-md);
+  transition: var(--transition);
+}
+
+.cart-item:hover {
+  border-color: rgba(212,175,55,0.20);
+  background: rgba(212,175,55,0.03);
+}
+
+.cart-item-img {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 0.625rem;
+  flex-shrink: 0;
+}
+
+.cart-item-name {
+  font-family: var(--font-playfair);
+  font-size: 0.9rem;
+  color: var(--white);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.cart-item-price {
+  font-family: var(--font-playfair);
+  font-size: 0.875rem;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 700;
+  margin-top: 0.25rem;
+}
+
+.cart-item-remove {
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.30);
+  transition: color 0.2s;
+  margin-top: 0.375rem;
+}
+
+.cart-item-remove:hover {
+  color: #ef4444;
+}
+
+
+/* ================================================================
+   11. HERO SECTION
+   ================================================================ */
+#hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 700px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.hero-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.08);
+  transform-origin: center;
+  will-change: transform;
+}
+
+/* Scroll Indicator */
+.scroll-indicator {
+  animation: float 3s ease-in-out infinite;
+}
+
+.scroll-mouse {
+  position: relative;
+}
+
+.scroll-wheel {
+  animation: scrollWheel 2s ease infinite;
+}
+
+@keyframes scrollWheel {
+  0%   { transform: translateY(0); opacity: 1; }
+  80%  { transform: translateY(10px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+
+
+/* ================================================================
+   12. FLOATING PARTICLES
+   ================================================================ */
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--gold);
+  opacity: 0;
+  pointer-events: none;
+  animation: particleFloat linear infinite;
+}
+
+@keyframes particleFloat {
+  0% {
+    transform: translateY(100vh) rotate(0deg);
+    opacity: 0;
+  }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.2; }
+  100% {
+    transform: translateY(-10vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+
+/* ================================================================
+   13. SECTION GLOBALS
+   ================================================================ */
+
+/* Section tag */
+.section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-poppins);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--gold);
+  padding: 0.375rem 1rem;
+  background: rgba(212, 175, 55, 0.08);
+  border: 1px solid rgba(212, 175, 55, 0.18);
+  border-radius: 999px;
+  position: relative;
+  overflow: hidden;
+}
+
+.section-tag::before {
+  content: '✦';
+  font-size: 0.5rem;
+  margin-right: 0.125rem;
+}
+
+/* Section title */
+.section-title {
+  font-family: var(--font-playfair);
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-weight: 700;
+  color: var(--white);
+  line-height: 1.15;
+}
+
+.section-title em {
+  font-style: italic;
+  background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 50%, var(--gold-light) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Section subtitle */
+.section-subtitle {
+  font-family: var(--font-poppins);
+  font-size: 0.9375rem;
+  color: rgba(255,255,255,0.45);
+  margin-top: 0.75rem;
+  max-width: 500px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.7;
+}
+
+
+/* ================================================================
+   14. COLLECTION CARDS
+   ================================================================ */
+.collection-card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  cursor: none;
+  transition: var(--transition-md);
+}
+
+.collection-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-gold);
+}
+
+.collection-img-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  aspect-ratio: 3/4;
+}
+
+.collection-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.collection-card:hover .collection-img {
+  transform: scale(1.10);
+}
+
+.collection-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0,0,0,0.85) 0%,
+    rgba(0,0,0,0.30) 50%,
+    transparent 100%
+  );
+  transition: var(--transition-md);
+}
+
+.collection-card:hover .collection-overlay {
+  background: linear-gradient(
+    to top,
+    rgba(0,0,0,0.90) 0%,
+    rgba(212,175,55,0.06) 50%,
+    transparent 100%
+  );
+}
+
+.collection-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1.25rem 1rem;
+  z-index: 2;
+}
+
+.collection-name {
+  font-family: var(--font-playfair);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--white);
+  line-height: 1.2;
+}
+
+.collection-count {
+  font-family: var(--font-poppins);
+  font-size: 0.7rem;
+  color: rgba(255,255,255,0.50);
+  margin-top: 0.25rem;
+  letter-spacing: 0.05em;
+}
+
+.collection-cta {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-poppins);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-top: 0.625rem;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: var(--transition);
+}
+
+.collection-card:hover .collection-cta {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.collection-cta:hover {
+  color: var(--gold-light);
+  gap: 6px;
+}
+
+/* Gold border on hover */
+.collection-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-lg);
+  border: 1px solid transparent;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold)) border-box;
+  -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: destination-out;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.collection-card:hover::after {
+  opacity: 1;
+}
+
+
+/* ================================================================
+   15. PRODUCT CARDS
+   ================================================================ */
+.product-card {
+  background: var(--card);
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  transition: var(--transition-md);
+  position: relative;
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(212,175,55,0.20);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.50),
+              0 0 40px rgba(212,175,55,0.08);
+}
+
+.product-img-wrap {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1/1;
+  background: #1a1a1a;
+}
+
+.product-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.product-card:hover .product-img {
+  transform: scale(1.08);
+}
+
+/* Product Badges */
+.product-badges {
+  position: absolute;
+  top: 0.875rem;
+  left: 0.875rem;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.badge-new {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.625rem;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  color: var(--black);
+  font-family: var(--font-poppins);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 999px;
+}
+
+.badge-bestseller {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.625rem;
+  background: rgba(239,68,68,0.85);
+  color: white;
+  font-family: var(--font-poppins);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 999px;
+}
+
+.badge-bridal {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.625rem;
+  background: rgba(236, 72, 153, 0.85);
+  color: white;
+  font-family: var(--font-poppins);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 999px;
+}
+
+/* Product action icons */
+.product-actions {
+  position: absolute;
+  top: 0.875rem;
+  right: 0.875rem;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  opacity: 0;
+  transform: translateX(10px);
+  transition: var(--transition-md);
+}
+
+.product-card:hover .product-actions {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.product-action-btn {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(11,11,11,0.85);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(212,175,55,0.20);
+  border-radius: 50%;
+  color: rgba(255,255,255,0.75);
+  font-size: 0.8rem;
+  transition: var(--transition);
+  cursor: none;
+}
+
+.product-action-btn:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--black);
+  transform: scale(1.1);
+}
+
+.product-action-btn.active {
+  background: rgba(239,68,68,0.15);
+  border-color: rgba(239,68,68,0.40);
+  color: #ef4444;
+}
+
+/* Quick view overlay */
+.product-quick-view-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: var(--transition-md);
+  z-index: 2;
+}
+
+.product-card:hover .product-quick-view-overlay {
+  opacity: 1;
+}
+
+.quick-view-btn {
+  font-family: var(--font-poppins);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--black);
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  padding: 0.6rem 1.5rem;
+  border-radius: 999px;
+  border: none;
+  cursor: none;
+  transform: translateY(8px);
+  transition: var(--transition);
+  box-shadow: 0 4px 20px rgba(212,175,55,0.35);
+}
+
+.product-card:hover .quick-view-btn {
+  transform: translateY(0);
+}
+
+.quick-view-btn:hover {
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  box-shadow: 0 6px 25px rgba(212,175,55,0.50);
+}
+
+/* Product Info */
+.product-info {
+  padding: 1.125rem 1.125rem 1.25rem;
+}
+
+.product-category {
+  font-family: var(--font-poppins);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--gold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.product-name {
+  font-family: var(--font-playfair);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--white);
+  margin-top: 0.375rem;
+  line-height: 1.3;
+  transition: color 0.25s;
+}
+
+.product-card:hover .product-name {
+  color: var(--gold-light);
+}
+
+/* Product Rating */
+.product-rating {
+  display: flex;
+  align-items: center;
+  gap: 0.15rem;
+  margin-top: 0.5rem;
+}
+
+.product-rating .fa-star,
+.product-rating .fa-star-half-alt {
+  color: var(--gold);
+  font-size: 0.65rem;
+}
+
+.product-rating .far.fa-star {
+  color: rgba(212,175,55,0.35);
+  font-size: 0.65rem;
+}
+
+.rating-count {
+  font-family: var(--font-poppins);
+  font-size: 0.65rem;
+  color: rgba(255,255,255,0.35);
+  margin-left: 0.25rem;
+}
+
+/* Product Price */
+.product-price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-top: 0.625rem;
+  flex-wrap: wrap;
+}
+
+.price-current {
+  font-family: var(--font-playfair);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.price-original {
+  font-family: var(--font-poppins);
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.30);
+  text-decoration: line-through;
+}
+
+.price-discount {
+  font-family: var(--font-poppins);
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: #22c55e;
+  background: rgba(34,197,94,0.10);
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+}
+
+/* Product Filter Buttons */
+.filter-btn {
+  font-family: var(--font-poppins);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: rgba(255,255,255,0.50);
+  padding: 0.5rem 1.125rem;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 999px;
+  background: transparent;
+  cursor: none;
+  transition: var(--transition);
+}
+
+.filter-btn:hover {
+  color: var(--gold);
+  border-color: rgba(212,175,55,0.30);
+  background: rgba(212,175,55,0.05);
+}
+
+.filter-btn.active {
+  color: var(--black);
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  border-color: transparent;
+  box-shadow: 0 4px 15px rgba(212,175,55,0.30);
+}
+
+/* Hidden product (for filter) */
+.product-card.hidden-product {
+  display: none;
+}
+
+
+/* ================================================================
+   16. CRAFTSMANSHIP SECTION
+   ================================================================ */
+.craft-img-card {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  border: 1px solid rgba(212,175,55,0.08);
+  transition: var(--transition-md);
+}
+
+.craft-img-card:hover {
+  border-color: rgba(212,175,55,0.25);
+  box-shadow: var(--shadow-gold-sm);
+  transform: translateY(-4px);
+}
+
+.craft-feature {
+  display: flex;
+  gap: 1.125rem;
+  align-items: flex-start;
+  padding: 1.25rem;
+  border: 1px solid rgba(255,255,255,0.04);
+  border-radius: var(--radius-lg);
+  background: rgba(255,255,255,0.02);
+  transition: var(--transition-md);
+}
+
+.craft-feature:hover {
+  border-color: rgba(212,175,55,0.18);
+  background: rgba(212,175,55,0.03);
+  transform: translateX(6px);
+}
+
+.craft-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(212,175,55,0.08);
+  border: 1px solid rgba(212,175,55,0.18);
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+  transition: var(--transition);
+}
+
+.craft-feature:hover .craft-icon {
+  background: rgba(212,175,55,0.15);
+  border-color: rgba(212,175,55,0.40);
+  box-shadow: 0 0 20px rgba(212,175,55,0.15);
+}
+
+
+/* ================================================================
+   17. WHY CHOOSE US
+   ================================================================ */
+.why-us-bg {
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(212,175,55,0.08) 0%, transparent 40%),
+    radial-gradient(circle at 80% 80%, rgba(212,175,55,0.06) 0%, transparent 40%);
+}
+
+.why-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: var(--radius-xl);
+  padding: 2rem 1.5rem;
+  text-align: center;
+  transition: var(--transition-md);
+  position: relative;
+  overflow: hidden;
+}
+
+.why-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(212,175,55,0.05) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  border-radius: var(--radius-xl);
+}
+
+.why-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(212,175,55,0.25);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.40),
+              0 0 30px rgba(212,175,55,0.10);
+}
+
+.why-card:hover::before {
+  opacity: 1;
+}
+
+.why-icon {
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(212,175,55,0.08);
+  border: 1px solid rgba(212,175,55,0.20);
+  border-radius: 50%;
+  margin: 0 auto 1.25rem;
+  font-size: 1.375rem;
+  color: var(--gold);
+  transition: var(--transition-md);
+  position: relative;
+  z-index: 1;
+}
+
+.why-card:hover .why-icon {
+  background: rgba(212,175,55,0.15);
+  border-color: rgba(212,175,55,0.50);
+  box-shadow: 0 0 25px rgba(212,175,55,0.25);
+  transform: scale(1.05);
+}
+
+.why-title {
+  font-family: var(--font-playfair);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 0.5rem;
+  position: relative;
+  z-index: 1;
+  transition: color 0.3s;
+}
+
+.why-card:hover .why-title {
+  color: var(--gold-light);
+}
+
+.why-desc {
+  font-family: var(--font-poppins);
+  font-size: 0.8125rem;
+  color: rgba(255,255,255,0.40);
+  line-height: 1.6;
+  position: relative;
+  z-index: 1;
+}
+
+
+/* ================================================================
+   18. BRIDAL SECTION
+   ================================================================ */
+.bridal-parallax-bg {
+  will-change: transform;
+}
+
+.bridal-feature-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(212,175,55,0.12);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  transition: var(--transition-md);
+}
+
+.bridal-feature-card:hover {
+  background: rgba(212,175,55,0.06);
+  border-color: rgba(212,175,55,0.30);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-gold-sm);
+}
+
+.bridal-product-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: var(--radius-xl);
+  padding: 1rem;
+  overflow: hidden;
+  transition: var(--transition-md);
+}
+
+.bridal-product-card:hover {
+  border-color: rgba(212,175,55,0.25);
+  box-shadow: var(--shadow-gold-sm);
+  transform: translateY(-6px);
+}
+
+
+/* ================================================================
+   19. DIAMOND SECTION
+   ================================================================ */
+.diamond-card {
+  background: var(--card);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  transition: var(--transition-md);
+  position: relative;
+}
+
+.diamond-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(212,175,55,0.25);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.50),
+              0 0 40px rgba(212,175,55,0.10);
+}
+
+.diamond-card-img-wrap {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4/3;
+}
+
+.diamond-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease;
+}
+
+.diamond-card:hover .diamond-card-img {
+  transform: scale(1.08);
+}
+
+/* Animated shimmer border */
+.diamond-shimmer-border {
+  position: absolute;
+  inset: 0;
+  border-radius: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(212,175,55,0.25) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  opacity: 0;
+  transition: opacity 0.3s;
+  animation: shimmer 2.5s linear infinite;
+}
+
+.diamond-card:hover .diamond-shimmer-border {
+  opacity: 1;
+}
+
+.diamond-card-info {
+  padding: 1.25rem 1.375rem 1.5rem;
+}
+
+.diamond-cta-btn {
+  font-family: var(--font-poppins);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--black);
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: none;
+  cursor: none;
+  transition: var(--transition);
+}
+
+.diamond-cta-btn:hover {
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  box-shadow: 0 4px 20px rgba(212,175,55,0.35);
+  transform: scale(1.05);
+}
+
+/* Swiper pagination customization */
+.diamond-pagination .swiper-pagination-bullet,
+.testimonial-pagination .swiper-pagination-bullet {
+  background: rgba(212,175,55,0.30);
+  opacity: 1;
+  width: 8px;
+  height: 8px;
+  transition: var(--transition);
+}
+
+.diamond-pagination .swiper-pagination-bullet-active,
+.testimonial-pagination .swiper-pagination-bullet-active {
+  background: var(--gold);
+  width: 28px;
+  border-radius: 999px;
+}
+
+
+/* ================================================================
+   20. VIDEO SECTION
+   ================================================================ */
+#video-section {
+  position: relative;
+  overflow: hidden;
+}
+
+#video-section video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+/* ================================================================
+   21. INSTAGRAM GALLERY
+   ================================================================ */
+.insta-item {
+  transition: var(--transition-md);
+}
+
+.insta-item:hover {
+  transform: scale(1.01);
+}
+
+.insta-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: var(--transition-md);
+  backdrop-filter: blur(2px);
+}
+
+.insta-item:hover .insta-overlay,
+.insta-item > div:hover .insta-overlay {
+  opacity: 1;
+}
+
+.insta-overlay i {
+  transform: scale(0.8);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.insta-item:hover .insta-overlay i {
+  transform: scale(1);
+}
+
+
+/* ================================================================
+   22. TESTIMONIALS
+   ================================================================ */
+.testimonial-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(212,175,55,0.10);
+  border-radius: var(--radius-2xl);
+  padding: 2.25rem 2rem;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  transition: var(--transition-md);
+  position: relative;
+  overflow: hidden;
+}
+
+.testimonial-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.testimonial-card:hover {
+  border-color: rgba(212,175,55,0.22);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.40),
+              0 0 30px rgba(212,175,55,0.08);
+  transform: translateY(-6px);
+}
+
+.testimonial-card:hover::before {
+  opacity: 1;
+}
+
+.testimonial-quote {
+  font-size: 1.75rem;
+  color: rgba(212,175,55,0.25);
+  margin-bottom: 1rem;
+  line-height: 1;
+}
+
+.testimonial-text {
+  font-family: var(--font-poppins);
+  font-size: 0.9375rem;
+  color: rgba(255,255,255,0.70);
+  line-height: 1.8;
+  font-style: italic;
+}
+
+.testimonial-stars {
+  display: flex;
+  gap: 0.2rem;
+}
+
+.testimonial-stars i {
+  color: var(--gold);
+  font-size: 0.875rem;
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+
+.testimonial-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid rgba(212,175,55,0.30);
+  flex-shrink: 0;
+}
+
+.testimonial-name {
+  font-family: var(--font-playfair);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--white);
+}
+
+.testimonial-location {
+  font-family: var(--font-poppins);
+  font-size: 0.75rem;
+  color: rgba(212,175,55,0.60);
+  margin-top: 0.125rem;
+}
+
+
+/* ================================================================
+   23. APPOINTMENT FORM
+   ================================================================ */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-label {
+  font-family: var(--font-poppins);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: rgba(255,255,255,0.50);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.form-icon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(212,175,55,0.40);
+  font-size: 0.8125rem;
+  pointer-events: none;
+}
+
+textarea + .form-icon {
+  top: 1rem;
+  transform: none;
+}
+
+.form-input {
+  width: 100%;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(212,175,55,0.18);
+  border-radius: var(--radius-md);
+  padding: 0.875rem 1.125rem 0.875rem 2.875rem;
+  font-family: var(--font-poppins);
+  font-size: 0.875rem;
+  color: var(--white);
+  transition: var(--transition);
+  outline: none;
+  -webkit-appearance: none;
+}
+
+/* For inputs without icon (textarea) */
+textarea.form-input,
+input.form-input:not([type="text"]):not([type="email"]):not([type="tel"]):not([type="date"]) {
+  padding-left: 1.125rem;
+}
+
+.form-input::placeholder {
+  color: rgba(255,255,255,0.25);
+}
+
+.form-input:focus {
+  border-color: var(--gold);
+  background: rgba(212,175,55,0.04);
+  box-shadow: 0 0 0 3px rgba(212,175,55,0.08),
+              0 4px 20px rgba(0,0,0,0.30);
+}
+
+/* Date input color fix */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.5) sepia(1) saturate(2) hue-rotate(5deg);
+  cursor: pointer;
+}
+
+
+/* ================================================================
+   24. STORE / MAP SECTION
+   ================================================================ */
+.map-wrapper {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  border: 1px solid rgba(212,175,55,0.15);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.50),
+              0 0 40px rgba(212,175,55,0.08);
+  transition: var(--transition-md);
+}
+
+.map-wrapper:hover {
+  border-color: rgba(212,175,55,0.30);
+  box-shadow: 0 25px 70px rgba(0,0,0,0.60),
+              0 0 60px rgba(212,175,55,0.12);
+}
+
+.map-iframe {
+  display: block;
+  filter: grayscale(30%) contrast(1.05);
+  transition: filter 0.5s ease;
+}
+
+.map-wrapper:hover .map-iframe {
+  filter: grayscale(0%) contrast(1.08);
+}
+
+/* Store detail items */
+.store-detail-item {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.store-detail-icon {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(212,175,55,0.08);
+  border: 1px solid rgba(212,175,55,0.18);
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+  transition: var(--transition);
+}
+
+.store-detail-item:hover .store-detail-icon {
+  background: rgba(212,175,55,0.15);
+  border-color: rgba(212,175,55,0.40);
+}
+
+.store-detail-label {
+  font-family: var(--font-poppins);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.25rem;
+}
+
+.store-detail-value {
+  font-family: var(--font-poppins);
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.6;
+}
+
+/* Quick contact cards */
+.quick-contact-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(212,175,55,0.10);
+  border-radius: var(--radius-xl);
+  padding: 1.5rem 1.25rem;
+  text-align: center;
+  transition: var(--transition-md);
+  display: block;
+}
+
+.quick-contact-card:hover {
+  background: rgba(212,175,55,0.05);
+  border-color: rgba(212,175,55,0.28);
+  transform: translateY(-6px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.40),
+              0 0 25px rgba(212,175,55,0.08);
+}
+
+.quick-contact-icon {
+  font-size: 1.75rem;
+  color: var(--gold);
+  margin-bottom: 0.875rem;
+  transition: transform 0.3s ease;
+}
+
+.quick-contact-card:hover .quick-contact-icon {
+  transform: scale(1.15);
+}
+
+.quick-contact-title {
+  font-family: var(--font-playfair);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 0.375rem;
+}
+
+.quick-contact-detail {
+  font-family: var(--font-poppins);
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.40);
+  line-height: 1.6;
+}
+
+
+/* ================================================================
+   25. FAQ SECTION
+   ================================================================ */
+.faq-item {
+  border: 1px solid rgba(212,175,55,0.10);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: rgba(255,255,255,0.02);
+  transition: var(--transition);
+}
+
+.faq-item:hover {
+  border-color: rgba(212,175,55,0.22);
+}
+
+.faq-item.active {
+  border-color: rgba(212,175,55,0.30);
+  background: rgba(212,175,55,0.03);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.30);
+}
+
+.faq-question {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.375rem 1.5rem;
+  font-family: var(--font-poppins);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: rgba(255,255,255,0.80);
+  text-align: left;
+  cursor: none;
+  transition: color 0.3s;
+}
+
+.faq-question:hover {
+  color: var(--white);
+}
+
+.faq-item.active .faq-question {
+  color: var(--gold);
+}
+
+.faq-icon {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(212,175,55,0.08);
+  border: 1px solid rgba(212,175,55,0.18);
+  color: var(--gold);
+  font-size: 0.75rem;
+  flex-shrink: 0;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s;
+}
+
+.faq-item.active .faq-icon {
+  transform: rotate(45deg);
+  background: rgba(212,175,55,0.20);
+}
+
+.faq-answer {
+  padding: 0 1.5rem 1.375rem;
+  font-family: var(--font-poppins);
+  font-size: 0.875rem;
+  color: rgba(255,255,255,0.50);
+  line-height: 1.8;
+  animation: fadeDown 0.35s ease;
+}
+
+.faq-answer.hidden {
+  display: none;
+}
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+
+/* ================================================================
+   26. NEWSLETTER SECTION
+   ================================================================ */
+.newsletter-bg {
+  background-image: url('https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=1920&q=60');
+  background-size: cover;
+  background-position: center;
+  filter: blur(2px) saturate(0.4);
+  transform: scale(1.05);
+}
+
+
+/* ================================================================
+   27. FOOTER
+   ================================================================ */
+.footer-heading {
+  font-family: var(--font-playfair);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 1.25rem;
+  position: relative;
+  padding-bottom: 0.75rem;
+}
+
+.footer-heading::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 30px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold-dark), var(--gold));
+  border-radius: 999px;
+}
+
+.footer-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.footer-links a {
+  font-family: var(--font-poppins);
+  font-size: 0.8375rem;
+  color: rgba(255,255,255,0.38);
+  transition: color 0.25s ease, padding-left 0.25s ease;
+  display: inline-block;
+}
+
+.footer-links a:hover {
+  color: var(--gold);
+  padding-left: 6px;
+}
+
+/* Social Icons */
+.social-icon {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.55);
+  font-size: 0.9375rem;
+  transition: var(--transition-md);
+}
+
+.social-icon:hover {
+  background: rgba(212,175,55,0.12);
+  border-color: rgba(212,175,55,0.35);
+  color: var(--gold);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(212,175,55,0.15);
+}
+
+/* Cert badges */
+.cert-badge {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-poppins);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: rgba(212,175,55,0.70);
+  background: rgba(212,175,55,0.06);
+  border: 1px solid rgba(212,175,55,0.15);
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
+  letter-spacing: 0.04em;
+}
+
+/* Payment badges */
+.payment-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem 0.75rem;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 0.5rem;
+  color: rgba(255,255,255,0.55);
+  min-width: 52px;
+  transition: var(--transition);
+}
+
+.payment-badge:hover {
+  border-color: rgba(212,175,55,0.20);
+  color: rgba(255,255,255,0.75);
+}
+
+/* Trust badges */
+.trust-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4rem 0.875rem;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 999px;
+}
+
+
+/* ================================================================
+   28. QUICK VIEW MODAL
+   ================================================================ */
+#quickview-modal.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+#quickview-modal.active .quickview-content {
+  transform: scale(1);
+}
+
+.quickview-content {
+  transform: scale(0.95);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.qv-thumb-wrap {
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 0.5rem;
+  overflow: hidden;
+  cursor: none;
+  transition: var(--transition);
+}
+
+.qv-thumb-wrap.active,
+.qv-thumb-wrap:hover {
+  border-color: var(--gold);
+  box-shadow: 0 0 12px rgba(212,175,55,0.25);
+}
+
+
+/* ================================================================
+   29. TOAST NOTIFICATION
+   ================================================================ */
+#toast.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+
+
+/* ================================================================
+   30. AI ASSISTANT
+   ================================================================ */
+#ai-assistant.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.ai-message {
+  display: flex;
+  gap: 0.625rem;
+}
+
+.ai-message.ai-user {
+  flex-direction: row-reverse;
+}
+
+.ai-bubble {
+  max-width: 85%;
+  padding: 0.6rem 0.875rem;
+  border-radius: var(--radius-lg);
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.06);
+  font-family: var(--font-poppins);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+.ai-message.ai-user .ai-bubble {
+  background: rgba(212,175,55,0.12);
+  border-color: rgba(212,175,55,0.20);
+  color: rgba(255,255,255,0.85);
+  border-bottom-right-radius: 4px;
+}
+
+.ai-message.ai-bot .ai-bubble {
+  color: rgba(255,255,255,0.75);
+  border-bottom-left-radius: 4px;
+}
+
+.ai-quick-reply {
+  font-family: var(--font-poppins);
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--gold);
+  background: rgba(212,175,55,0.08);
+  border: 1px solid rgba(212,175,55,0.18);
+  border-radius: 999px;
+  padding: 0.35rem 0.75rem;
+  cursor: none;
+  transition: var(--transition);
+  white-space: nowrap;
+}
+
+.ai-quick-reply:hover {
+  background: rgba(212,175,55,0.15);
+  border-color: rgba(212,175,55,0.35);
+}
+
+/* Scrollbar for AI chat */
+#ai-messages::-webkit-scrollbar { width: 3px; }
+#ai-messages::-webkit-scrollbar-track { background: transparent; }
+#ai-messages::-webkit-scrollbar-thumb { background: rgba(212,175,55,0.30); border-radius: 999px; }
+
+
+/* ================================================================
+   31. FLOATING BUTTONS
+   ================================================================ */
+.floating-btn {
+  position: fixed;
+  z-index: var(--z-float);
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: none;
+  transition: var(--transition-md);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.50);
+  border: none;
+}
+
+.floating-btn:hover {
+  transform: scale(1.10) translateY(-3px);
+}
+
+/* Tooltip */
+.float-tooltip {
+  position: absolute;
+  right: 64px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(11,11,11,0.95);
+  border: 1px solid rgba(212,175,55,0.20);
+  color: rgba(255,255,255,0.80);
+  font-family: var(--font-poppins);
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+  padding: 0.4rem 0.875rem;
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  backdrop-filter: blur(10px);
+}
+
+.floating-btn:hover .float-tooltip {
+  opacity: 1;
+}
+
+/* WhatsApp float */
+.whatsapp-float {
+  bottom: 6.5rem;
+  right: 1.5rem;
+  background: linear-gradient(135deg, #25d366, #128c7e);
+  color: white;
+}
+
+.whatsapp-float:hover {
+  box-shadow: 0 12px 35px rgba(37,211,102,0.45);
+}
+
+/* AI float */
+.ai-float {
+  bottom: 11.5rem;
+  right: 1.5rem;
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  color: var(--black);
+}
+
+.ai-float:hover {
+  box-shadow: 0 12px 35px rgba(212,175,55,0.40);
+}
+
+/* Back to top float */
+.back-top-float {
+  bottom: 2rem;
+  right: 1.5rem;
+  background: rgba(212,175,55,0.12);
+  border: 1px solid rgba(212,175,55,0.25);
+  color: var(--gold);
+}
+
+.back-top-float.visible {
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.back-top-float:hover {
+  background: rgba(212,175,55,0.20);
+  border-color: rgba(212,175,55,0.50);
+  box-shadow: 0 8px 25px rgba(212,175,55,0.20);
+}
+
+
+/* ================================================================
+   32. BUTTONS
+   ================================================================ */
+
+/* Primary Gold Button */
+.gold-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-poppins);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--black);
+  background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 50%, var(--gold-light) 100%);
+  background-size: 200% auto;
+  padding: 0.75rem 1.75rem;
+  border-radius: 999px;
+  border: none;
+  cursor: none;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 6px 25px rgba(212,175,55,0.28);
+}
+
+.gold-btn:hover {
+  background-position: right center;
+  box-shadow: 0 10px 40px rgba(212,175,55,0.45),
+              0 0 60px rgba(212,175,55,0.15);
+  transform: translateY(-2px);
+  color: var(--black);
+}
+
+.gold-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 15px rgba(212,175,55,0.25);
+}
+
+/* Gold button small */
+.gold-btn-sm {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-poppins);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--black);
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  padding: 0.55rem 1.25rem;
+  border-radius: 999px;
+  transition: var(--transition);
+  box-shadow: 0 4px 15px rgba(212,175,55,0.25);
+}
+
+.gold-btn-sm:hover {
+  box-shadow: 0 6px 25px rgba(212,175,55,0.40);
+  transform: translateY(-1px);
+}
+
+/* Glass Button */
+.glass-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-poppins);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.80);
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  padding: 0.75rem 1.75rem;
+  border-radius: 999px;
+  cursor: none;
+  transition: var(--transition-md);
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-btn:hover {
+  background: rgba(212,175,55,0.10);
+  border-color: rgba(212,175,55,0.35);
+  color: var(--gold);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.30),
+              0 0 20px rgba(212,175,55,0.08);
+}
+
+/* Ripple Button Effect */
+.ripple-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple-btn::before {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.25);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.6s ease, height 0.6s ease, opacity 0.6s ease;
+  opacity: 0;
+}
+
+.ripple-btn:active::before {
+  width: 300px;
+  height: 300px;
+  opacity: 0;
+}
+
+
+/* ================================================================
+   33. ANIMATIONS & KEYFRAMES
+   ================================================================ */
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-18px); }
+}
+
+@keyframes glow {
+  0%   { text-shadow: 0 0 10px rgba(212,175,55,0.40); }
+  100% { text-shadow: 0 0 30px rgba(212,175,55,1.00),
+                      0 0 60px rgba(212,175,55,0.50); }
+}
+
+@keyframes pulseGold {
+  0%, 100% { box-shadow: 0 0 10px rgba(212,175,55,0.35); }
+  50%       { box-shadow: 0 0 30px rgba(212,175,55,0.80),
+                          0 0 60px rgba(212,175,55,0.30); }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes borderGlow {
+  0%, 100% { border-color: rgba(212,175,55,0.15); }
+  50%       { border-color: rgba(212,175,55,0.50); }
+}
+
+@keyframes gradientShift {
+  0%   { background-position: 0%   50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0%   50%; }
+}
+
+/* Scroll reveal base states (handled by AOS + GSAP in script.js) */
+[data-aos] {
+  pointer-events: none;
+}
+
+[data-aos].aos-animate {
+  pointer-events: auto;
+}
